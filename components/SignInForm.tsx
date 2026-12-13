@@ -46,9 +46,13 @@ export function SignInForm({ intent }: { intent?: "cart" | "checkout" }) {
         ? "Your items are still saved. Sign in to open the cart."
         : "Use your account to see past orders.";
 
+  const frame = intent
+    ? "mx-auto max-w-md px-4 py-12"
+    : "m-auto w-full max-w-md px-4 py-12";
+
   if (username) {
     return (
-      <div className="mx-auto max-w-md px-4 py-16">
+      <div className={intent ? "mx-auto max-w-md px-4 py-16" : "m-auto w-full max-w-md px-4 py-12"}>
         <h1 className="text-2xl font-bold">You&apos;re signed in</h1>
         <p className="mt-2 text-sm text-muted">Hi, {username}. Your past orders are ready.</p>
         <Link
@@ -74,7 +78,7 @@ export function SignInForm({ intent }: { intent?: "cart" | "checkout" }) {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
+    <div className={frame}>
       <h1 className="text-2xl font-bold">{heading}</h1>
       <p className="mt-2 text-sm text-muted">{detail}</p>
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
