@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
 import { getProduct } from "@/lib/catalog";
 import { emptyDelivery } from "@/lib/checkout";
 import type { CartItem, DeliveryDraft } from "@/lib/types";
@@ -84,8 +84,6 @@ type CartContextValue = {
   setQuantity: (productId: string, quantity: number) => void;
   removeItem: (productId: string) => void;
   clearCart: () => void;
-  lastAddedId: string | null;
-  dismissAdded: () => void;
   delivery: DeliveryDraft;
   updateDelivery: (patch: Partial<DeliveryDraft>) => void;
 };
@@ -101,8 +99,6 @@ export function useCart() {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const cartRaw = useSyncExternalStore(subscribe, getCartSnapshot, () => EMPTY_CART);
   const deliveryRaw = useSyncExternalStore(subscribe, getDeliverySnapshot, () => EMPTY_DELIVERY);
-  const [lastAddedId, setLastAddedId] = useState<string | null>(null);
-
   const items = useMemo(() => parseCart(cartRaw), [cartRaw]);
   const delivery = useMemo(() => parseDelivery(deliveryRaw), [deliveryRaw]);
 
@@ -117,7 +113,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         )
       : [...current, { productId, quantity: Math.min(MAX_QUANTITY, quantity) }];
     writeCart(next);
-    setLastAddedId(productId);
   }, []);
 
   const setQuantity = useCallback((productId: string, quantity: number) => {
@@ -141,8 +136,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     writeDelivery({ ...parseDelivery(getDeliverySnapshot()), ...patch });
   }, []);
 
-  const dismissAdded = useCallback(() => setLastAddedId(null), []);
-
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => {
     const product = getProduct(item.productId);
@@ -158,12 +151,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setQuantity,
       removeItem,
       clearCart,
-      lastAddedId,
-      dismissAdded,
       delivery,
       updateDelivery,
     }),
-    [items, count, subtotal, addItem, setQuantity, removeItem, clearCart, lastAddedId, dismissAdded, delivery, updateDelivery],
+    [items, count, subtotal, addItem, setQuantity, removeItem, clearCart, delivery, updateDelivery],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
