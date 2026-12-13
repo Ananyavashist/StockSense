@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
@@ -8,10 +8,43 @@ import { useAuth } from "@/components/AuthProvider";
 const fieldClass =
   "h-11 w-full rounded-md border border-line px-3 text-sm outline-none focus:border-walmart focus:ring-2 focus:ring-walmart/20";
 
-export function SignInForm() {
+function useClientReady() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
+export function RequireSignIn({
+  intent,
+  when,
+  children,
+}: {
+  intent: "cart" | "checkout";
+  when: boolean;
+  children: ReactNode;
+}) {
+  const ready = useClientReady();
+  const { username } = useAuth();
+  if (!ready) {
+    return <p className="px-4 py-16 text-center text-sm text-muted">Loading…</p>;
+  }
+  if (when && !username) return <SignInForm intent={intent} />;
+  return children;
+}
+
+export function SignInForm({ intent }: { intent?: "cart" | "checkout" }) {
   const { username, login } = useAuth();
   const router = useRouter();
   const [error, setError] = useState("");
+  const heading = intent === "checkout" ? "Sign in to check out" : intent === "cart" ? "Sign in to see your cart" : "Sign in";
+  const detail =
+    intent === "checkout"
+      ? "Your items stay in the cart. Checkout opens after you sign in."
+      : intent === "cart"
+        ? "Your items are still saved. Sign in to open the cart."
+        : "Use your account to see past orders.";
 
   if (username) {
     return (
@@ -37,13 +70,13 @@ export function SignInForm() {
       setError("That username and password don't match.");
       return;
     }
-    router.push("/account/orders");
+    if (!intent) router.push("/account/orders");
   }
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <h1 className="text-2xl font-bold">Sign in</h1>
-      <p className="mt-2 text-sm text-muted">Use your account to see past orders.</p>
+      <h1 className="text-2xl font-bold">{heading}</h1>
+      <p className="mt-2 text-sm text-muted">{detail}</p>
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <label className="block text-sm font-semibold">
           Username

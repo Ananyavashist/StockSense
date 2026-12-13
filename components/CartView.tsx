@@ -7,6 +7,7 @@ import { useCart } from "@/components/CartProvider";
 import { Price } from "@/components/Price";
 import { ProductArt } from "@/components/ProductArt";
 import { QuantityControl } from "@/components/QuantityControl";
+import { RequireSignIn } from "@/components/SignInForm";
 
 export function CartView() {
   const { items, subtotal, setQuantity, removeItem } = useCart();
@@ -16,17 +17,33 @@ export function CartView() {
     return product ? [{ product, quantity: item.quantity }] : [];
   });
 
-  if (lines.length === 0) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold">Your cart is empty</h1>
-        <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-full bg-walmart px-6 font-bold text-white">
-          Continue shopping
-        </Link>
-      </div>
-    );
-  }
+  return (
+    <RequireSignIn intent="cart" when={lines.length > 0}>
+      {lines.length === 0 ? (
+        <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+          <h1 className="text-2xl font-bold">Your cart is empty</h1>
+          <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-full bg-walmart px-6 font-bold text-white">
+            Continue shopping
+          </Link>
+        </div>
+      ) : (
+        <CartContents lines={lines} subtotal={subtotal} setQuantity={setQuantity} removeItem={removeItem} />
+      )}
+    </RequireSignIn>
+  );
+}
 
+function CartContents({
+  lines,
+  subtotal,
+  setQuantity,
+  removeItem,
+}: {
+  lines: { product: NonNullable<ReturnType<typeof getProduct>>; quantity: number }[];
+  subtotal: number;
+  setQuantity: (productId: string, quantity: number) => void;
+  removeItem: (productId: string) => void;
+}) {
   return (
     <div className="mx-auto grid max-w-[1280px] gap-8 px-4 py-8 lg:grid-cols-[1fr_320px]">
       <div>

@@ -10,6 +10,7 @@ import { STORE_PAYEE_NAME } from "@/lib/parabank";
 import { placeOrder } from "@/lib/placed-orders";
 import { useCart } from "@/components/CartProvider";
 import { ProductArt } from "@/components/ProductArt";
+import { RequireSignIn } from "@/components/SignInForm";
 
 const fieldClass =
   "h-11 w-full rounded-md border border-line px-3 text-sm outline-none focus:border-walmart focus:ring-2 focus:ring-walmart/20";
@@ -17,10 +18,26 @@ const fieldClass =
 type Step = "delivery" | "review" | "payment";
 
 export function CheckoutFlow() {
+  const { items } = useCart();
+  const [receipt, setReceipt] = useState<(BillPayReceipt & { orderNumber: string }) | null>(null);
+
+  return (
+    <RequireSignIn intent="checkout" when={items.length > 0 && !receipt}>
+      <CheckoutBody receipt={receipt} setReceipt={setReceipt} />
+    </RequireSignIn>
+  );
+}
+
+function CheckoutBody({
+  receipt,
+  setReceipt,
+}: {
+  receipt: (BillPayReceipt & { orderNumber: string }) | null;
+  setReceipt: (receipt: BillPayReceipt & { orderNumber: string }) => void;
+}) {
   const { items, subtotal, delivery, updateDelivery, clearCart } = useCart();
   const [step, setStep] = useState<Step>("delivery");
   const [error, setError] = useState("");
-  const [receipt, setReceipt] = useState<(BillPayReceipt & { orderNumber: string }) | null>(null);
 
   if (receipt) {
     return (
