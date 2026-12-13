@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { featuredProducts } from "@/lib/catalog";
-import { DEPARTMENTS } from "@/lib/types";
 
 const promos = [
   {
@@ -40,25 +39,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="mx-auto max-w-[1280px] px-4 py-8">
-        <h2 className="text-xl font-bold">Shop by department</h2>
-        <ul className="mt-4 flex gap-4 overflow-x-auto">
-          {DEPARTMENTS.map((department) => (
-            <li key={department}>
-              <Link
-                href={`/search?department=${department}`}
-                className="flex w-24 flex-col items-center gap-2 text-center text-sm font-semibold"
-              >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e6f1fc] text-lg font-bold text-walmart">
-                  {department.slice(0, 1)}
-                </span>
-                {department}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="mx-auto max-w-[1280px] px-4 pb-12">
+      <section className="mx-auto max-w-[1280px] px-4 py-8 pb-12">
         <div className="flex items-baseline justify-between">
           <h2 className="text-xl font-bold">Featured</h2>
           <Link href="/search" className="text-sm font-semibold text-walmart">

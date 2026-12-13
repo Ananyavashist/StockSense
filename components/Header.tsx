@@ -20,7 +20,7 @@ export function Header() {
             <SparkMark className="h-10 w-10" />
             <span className="pr-2 text-xl font-bold tracking-tight">Walmart clone</span>
           </Link>
-          <p className="hidden rounded-full bg-navy px-3 py-1.5 text-xs leading-tight lg:block">
+          <p className="hidden rounded-full bg-navy px-[20px] py-[14px] text-xs leading-tight lg:block">
             <span className="block font-semibold">How do you want your items?</span>
             Sacramento, 95814 · Harbor Store
           </p>
@@ -41,14 +41,14 @@ export function Header() {
             </button>
           </form>
           <div className="ml-auto flex items-center gap-4">
-            <Link href="/account/orders" className="hidden text-center text-xs leading-tight hover:underline xl:block">
+            <Link href="/account/orders" className="hidden text-center text-[14px] leading-tight hover:underline xl:block">
               Reorder
               <br />
               My Items
             </Link>
             <Link
               href={username ? "/account/orders" : "/account/sign-in"}
-              className="text-center text-xs leading-tight hover:underline"
+              className="text-center text-[14px] leading-tight hover:underline"
             >
               {username ? `Hi, ${username}` : "Sign In"}
               <br />
