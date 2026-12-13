@@ -7,6 +7,7 @@ import { deliveryIsComplete, orderTotalCents, shippingCents, taxCents } from "@/
 import { formatMoney } from "@/lib/money";
 import type { BankLogin, BillPayReceipt } from "@/lib/parabank";
 import { STORE_PAYEE_NAME } from "@/lib/parabank";
+import { placeOrder } from "@/lib/placed-orders";
 import { useCart } from "@/components/CartProvider";
 import { ProductArt } from "@/components/ProductArt";
 
@@ -19,7 +20,7 @@ export function CheckoutFlow() {
   const { items, subtotal, delivery, updateDelivery, clearCart } = useCart();
   const [step, setStep] = useState<Step>("delivery");
   const [error, setError] = useState("");
-  const [receipt, setReceipt] = useState<BillPayReceipt | null>(null);
+  const [receipt, setReceipt] = useState<(BillPayReceipt & { orderNumber: string }) | null>(null);
 
   if (receipt) {
     return (
@@ -31,6 +32,7 @@ export function CheckoutFlow() {
         <p className="mt-6 text-sm text-muted">Amount paid</p>
         <p className="text-3xl font-bold">{formatMoney(Math.round(receipt.amount * 100))}</p>
         <dl className="mt-6 space-y-2 rounded-lg border border-line p-4 text-sm">
+          <Row label="Order ID" value={`#${receipt.orderNumber}`} />
           <Row label="Payee" value={receipt.payeeName} />
           <Row label="Account" value={`#${receipt.accountId}`} />
         </dl>
@@ -144,7 +146,8 @@ export function CheckoutFlow() {
           total={total}
           onBack={() => setStep("review")}
           onPaid={(next) => {
-            setReceipt(next);
+            const placed = placeOrder(lines.map(({ product, quantity }) => ({ productId: product.id, quantity })));
+            setReceipt({ ...next, orderNumber: placed.number });
             clearCart();
           }}
         />

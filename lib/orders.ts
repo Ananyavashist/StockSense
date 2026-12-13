@@ -1,11 +1,14 @@
 import { getProduct } from "./catalog";
 import { orderTotalCents, shippingCents, taxCents } from "./checkout";
 
+export type OrderStatus = "placed" | "delivered";
+
 export type PastOrder = {
   id: string;
   number: string;
   placedOn: string;
   items: { productId: string; quantity: number }[];
+  status?: OrderStatus;
 };
 
 export const pastOrders: PastOrder[] = [
@@ -143,6 +146,29 @@ export function orderBreakdown(order: PastOrder) {
     tax: taxCents(subtotal),
     total: orderTotalCents(subtotal),
   };
+}
+
+export function orderLookupKeys(orders: PastOrder[]) {
+  return new Set(orders.flatMap((order) => [order.id, order.number]));
+}
+
+export function createOrderIdentity(taken: Set<string>) {
+  const base = Date.now() % 90000;
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const suffix = String(10000 + ((base + attempt * 7919) % 90000));
+    const id = `ord-${suffix}`;
+    const number = `200${suffix}`;
+    if (!taken.has(id) && !taken.has(number)) return { id, number };
+  }
+  const suffix = String(Date.now());
+  return { id: `ord-${suffix}`, number: suffix };
+}
+
+export function todayOrderDate() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 export function formatOrderDate(isoDate: string) {

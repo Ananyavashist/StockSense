@@ -2,17 +2,21 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useMemo, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { useCart } from "@/components/CartProvider";
 import { Price } from "@/components/Price";
 import { ProductArt } from "@/components/ProductArt";
 import { formatMoney } from "@/lib/money";
 import { formatOrderDate, orderBreakdown, pastOrders } from "@/lib/orders";
+import { getPlacedOrdersSnapshot, parsePlacedOrders, subscribePlacedOrders } from "@/lib/placed-orders";
 
 export function OrderHistory() {
   const { username, logout } = useAuth();
   const { addItem } = useCart();
   const router = useRouter();
+  const placedRaw = useSyncExternalStore(subscribePlacedOrders, getPlacedOrdersSnapshot, () => "[]");
+  const orders = useMemo(() => [...parsePlacedOrders(placedRaw), ...pastOrders], [placedRaw]);
 
   if (!username) {
     return (
@@ -34,7 +38,7 @@ export function OrderHistory() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Purchase history</h1>
-          <p className="mt-1 text-sm text-muted">Hi, {username}. {pastOrders.length} past orders.</p>
+          <p className="mt-1 text-sm text-muted">Hi, {username}. {orders.length} orders.</p>
         </div>
         <button
           type="button"
@@ -48,7 +52,7 @@ export function OrderHistory() {
         </button>
       </div>
       <ul className="mt-6 space-y-6">
-        {pastOrders.map((order) => {
+        {orders.map((order) => {
           const { lines, subtotal, shipping, tax, total } = orderBreakdown(order);
           return (
             <li key={order.id} className="rounded-lg border border-line p-5">
@@ -58,7 +62,7 @@ export function OrderHistory() {
                   <p className="text-sm text-muted">Order #{order.number}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-semibold text-walmart">Delivered</p>
+                  <p className="text-sm font-semibold text-walmart">{order.status === "placed" ? "Placed" : "Delivered"}</p>
                   <p className="text-lg font-bold">{formatMoney(total)}</p>
                 </div>
               </div>
