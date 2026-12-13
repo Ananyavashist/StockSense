@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import { AddedDrawer } from "@/components/AddedDrawer";
 import { AuthProvider } from "@/components/AuthProvider";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <footer className="border-t border-line py-8 text-center text-sm text-muted">
               Demo storefront. Checkout pays through ParaBank.
             </footer>
-            <AddedDrawer />
           </AuthProvider>
         </CartProvider>
       </body>
