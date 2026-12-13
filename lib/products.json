@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "sunny-vine-tomatoes",
+    "name": "Sunny Vine Tomatoes, 1 lb",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 249,
+    "rating": 4.5,
+    "reviewCount": 2104,
+    "description": "Tomatoes still on the vine, sold by the pound.",
+    "query": "tomatoes on the vine",
+    "backup": "vine tomatoes",
+    "must": [
+      "tomato"
+    ],
+    "mustBackup": [
+      "tomato"
+    ]
+  },
+  {
+    "id": "harbor-roma-tomatoes",
+    "name": "Harbor Roma Tomatoes, 2 lb",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 298,
+    "rating": 4.4,
+    "reviewCount": 1760,
+    "description": "A bag of roma tomatoes for sauce.",
+    "query": "roma tomatoes",
+    "backup": "plum tomatoes",
+    "must": [
+      "tomato"
+    ],
+    "mustBackup": [
+      "tomato"
+    ]
+  },
+  {
+    "id": "sunny-cherry-tomatoes",
+    "name": "Sunny Cherry Tomatoes, 1 Pint",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 349,
+    "rating": 4.7,
+    "reviewCount": 3402,
+    "description": "A pint of sweet cherry tomatoes.",
+    "query": "cherry tomatoes",
+    "backup": "cherry tomato bowl",
+    "must": [
+      "cherry",
+      "tomato"
+    ],
+    "mustBackup": [
+      "tomato"
+    ]
+  },
+  {
+    "id": "garden-beefsteak-tomatoes",
+    "name": "Garden Beefsteak Tomatoes, 2 Count",
+    "brand": "Garden",
+    "department": "Grocery",
+    "price": 279,
+    "rating": 4.6,
+    "reviewCount": 890,
+    "description": "Two large beefsteak tomatoes for slicing.",
+    "query": "beefsteak tomato",
+    "backup": "large red tomato",
+    "must": [
+      "tomato"
+    ],
+    "mustBackup": [
+      "tomato"
+    ]
+  },
+  {
+    "id": "harbor-white-bread",
+    "name": "Harbor White Sandwich Bread, 20 oz",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 168,
+    "rating": 4.4,
+    "reviewCount": 6402,
+    "description": "Soft white breads for sandwiches.",
+    "query": "sliced white bread loaf",
+    "backup": "white sandwich bread",
+    "must": [
+      "bread"
+    ],
+    "mustBackup": [
+      "bread"
+    ]
+  },
+  {
+    "id": "millhouse-wheat-bread",
+    "name": "Millhouse Whole Wheat Bread, 20 oz",
+    "brand": "Millhouse",
+    "department": "Grocery",
+    "price": 249,
+    "rating": 4.6,
+    "reviewCount": 4102,
+    "description": "Whole wheat breads with a nutty crust.",
+    "query": "whole wheat bread loaf",
+    "backup": "sliced wheat bread",
+    "must": [
+      "bread"
+    ],
+    "mustBackup": [
+      "bread"
+    ]
+  },
+  {
+    "id": "stone-sourdough",
+    "name": "Stone Oven Sourdough Loaf",
+    "brand": "Stone Oven",
+    "department": "Grocery",
+    "price": 449,
+    "rating": 4.8,
+    "reviewCount": 2904,
+    "description": "A crusty sourdough from the breads case.",
+    "query": "sourdough bread loaf",
+    "backup": "sourdough loaf",
+    "must": [
+      "sourdough"
+    ],
+    "mustBackup": [
+      "bread"
+    ]
+  },
+  {
+    "id": "river-baguette",
+    "name": "River Bakery French Baguette",
+    "brand": "River Bakery",
+    "department": "Grocery",
+    "price": 199,
+    "rating": 4.5,
+    "reviewCount": 1204,
+    "description": "A slim baguette from the breads bakery.",
+    "query": "french baguette bread",
+    "backup": "baguette",
+    "must": [
+      "baguette"
+    ],
+    "mustBackup": [
+      "baguette"
+    ]
+  },
+  {
+    "id": "russet-potato-bag",
+    "name": "Field & Pantry Russet Potatoes, 5 lb",
+    "brand": "Field & Pantry",
+    "department": "Grocery",
+    "price": 399,
+    "rating": 4.5,
+    "reviewCount": 3204,
+    "description": "A five-pound bag of russet potatoes in the potatos aisle.",
+    "query": "raw russet potatoes",
+    "backup": "russet potato pile",
+    "must": [
+      "potato"
+    ],
+    "mustBackup": [
+      "potato"
+    ]
+  },
+  {
+    "id": "red-potato-bag",
+    "name": "Harbor Red Potatoes, 3 lb",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 449,
+    "rating": 4.6,
+    "reviewCount": 1540,
+    "description": "A bag of small red potatoes in the potatos aisle.",
+    "query": "pile of red potatoes",
+    "backup": "red potatoes bowl",
+    "must": [
+      "potato"
+    ],
+    "mustBackup": [
+      "potato"
+    ]
+  },
+  {
+    "id": "yukon-gold-potatoes",
+    "name": "Gold Yolk Yukon Gold Potatoes, 3 lb",
+    "brand": "Gold Yolk",
+    "department": "Grocery",
+    "price": 499,
+    "rating": 4.7,
+    "reviewCount": 980,
+    "description": "Yukon gold potatoes with yellow flesh in the potatos aisle.",
+    "query": "yukon gold potatoes",
+    "backup": "yellow potatoes",
+    "must": [
+      "potato"
+    ],
+    "mustBackup": [
+      "potato"
+    ]
+  },
+  {
+    "id": "baby-potato-bag",
+    "name": "Sunny Baby Potatoes, 1.5 lb",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 349,
+    "rating": 4.4,
+    "reviewCount": 760,
+    "description": "A bag of baby potatoes for roasting in the potatos aisle.",
+    "query": "baby potatoes",
+    "backup": "new potatoes",
+    "must": [
+      "potato"
+    ],
+    "mustBackup": [
+      "potato"
+    ]
+  },
+  {
+    "id": "pantry-whole-milk",
+    "name": "Field & Pantry Whole Milk, 1 Gallon",
+    "brand": "Field & Pantry",
+    "department": "Grocery",
+    "price": 348,
+    "rating": 4.7,
+    "reviewCount": 18420,
+    "description": "One gallon of whole milk.",
+    "query": "gallon milk jug",
+    "backup": "whole milk bottle",
+    "must": [
+      "milk"
+    ],
+    "mustBackup": [
+      "milk"
+    ]
+  },
+  {
+    "id": "meadow-two-percent",
+    "name": "Meadow Lane 2% Milk, 1 Gallon",
+    "brand": "Meadow Lane",
+    "department": "Grocery",
+    "price": 328,
+    "rating": 4.6,
+    "reviewCount": 12044,
+    "description": "A gallon of 2% reduced fat milk.",
+    "query": "milk carton",
+    "backup": "glass of milk",
+    "must": [
+      "milk"
+    ],
+    "mustBackup": [
+      "milk"
+    ]
+  },
+  {
+    "id": "sunny-oat-milk",
+    "name": "Sunny Oat Unsweetened Oat Milk, 64 oz",
+    "brand": "Sunny Oat",
+    "department": "Grocery",
+    "price": 449,
+    "rating": 4.5,
+    "reviewCount": 6402,
+    "description": "Dairy-free oat milk for cereal and coffee.",
+    "query": "oat milk",
+    "backup": "oat milk glass",
+    "must": [
+      "oat",
+      "milk"
+    ],
+    "mustBackup": [
+      "milk"
+    ]
+  },
+  {
+    "id": "cocoa-chocolate-milk",
+    "name": "Cocoa Barn Chocolate Milk, Half Gallon",
+    "brand": "Cocoa Barn",
+    "department": "Grocery",
+    "price": 299,
+    "rating": 4.8,
+    "reviewCount": 9104,
+    "description": "A half gallon of chocolate milk.",
+    "query": "chocolate milk glass",
+    "backup": "chocolate milk",
+    "must": [
+      "chocolate",
+      "milk"
+    ],
+    "mustBackup": [
+      "milk"
+    ]
+  },
+  {
+    "id": "pantry-large-eggs",
+    "name": "Field & Pantry Large Eggs, 12 Count",
+    "brand": "Field & Pantry",
+    "department": "Grocery",
+    "price": 279,
+    "rating": 4.6,
+    "reviewCount": 22104,
+    "description": "A dozen large white eggs.",
+    "query": "white eggs carton",
+    "backup": "dozen eggs",
+    "must": [
+      "egg"
+    ],
+    "mustBackup": [
+      "egg"
+    ]
+  },
+  {
+    "id": "pasture-brown-eggs",
+    "name": "Pasture Hill Brown Eggs, 12 Count",
+    "brand": "Pasture Hill",
+    "department": "Grocery",
+    "price": 429,
+    "rating": 4.7,
+    "reviewCount": 8044,
+    "description": "A dozen brown eggs.",
+    "query": "brown eggs carton",
+    "backup": "brown eggs",
+    "must": [
+      "egg"
+    ],
+    "mustBackup": [
+      "egg"
+    ]
+  },
+  {
+    "id": "gold-organic-eggs",
+    "name": "Gold Yolk Organic Eggs, 12 Count",
+    "brand": "Gold Yolk",
+    "department": "Grocery",
+    "price": 599,
+    "rating": 4.8,
+    "reviewCount": 3188,
+    "description": "Organic eggs with deep yellow yolks.",
+    "query": "organic eggs carton",
+    "backup": "farm eggs",
+    "must": [
+      "egg"
+    ],
+    "mustBackup": [
+      "egg"
+    ]
+  },
+  {
+    "id": "meadow-eggs-18",
+    "name": "Meadow Lane Large Eggs, 18 Count",
+    "brand": "Meadow Lane",
+    "department": "Grocery",
+    "price": 489,
+    "rating": 4.5,
+    "reviewCount": 4302,
+    "description": "Eighteen large eggs in one carton.",
+    "query": "egg carton open",
+    "backup": "eggs in carton",
+    "must": [
+      "egg"
+    ],
+    "mustBackup": [
+      "egg"
+    ]
+  },
+  {
+    "id": "sunny-navel-oranges",
+    "name": "Sunny Navel Oranges, 4 lb",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 499,
+    "rating": 4.6,
+    "reviewCount": 2860,
+    "description": "A bag of navel oranges.",
+    "query": "navel oranges",
+    "backup": "oranges fruit",
+    "must": [
+      "orange"
+    ],
+    "mustBackup": [
+      "orange"
+    ]
+  },
+  {
+    "id": "harbor-cara-cara",
+    "name": "Harbor Cara Cara Oranges, 3 lb",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 599,
+    "rating": 4.7,
+    "reviewCount": 1120,
+    "description": "Pink-fleshed cara cara oranges.",
+    "query": "cara cara orange",
+    "backup": "sliced orange",
+    "must": [
+      "orange"
+    ],
+    "mustBackup": [
+      "orange"
+    ]
+  },
+  {
+    "id": "sunny-mandarins",
+    "name": "Sunny Mandarin Oranges, 2 lb",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 399,
+    "rating": 4.5,
+    "reviewCount": 4102,
+    "description": "A bag of easy-peel mandarin oranges.",
+    "query": "mandarin oranges",
+    "backup": "clementines",
+    "must": [
+      "mandarin"
+    ],
+    "mustBackup": [
+      "orange"
+    ]
+  },
+  {
+    "id": "garden-blood-oranges",
+    "name": "Garden Blood Oranges, 2 lb",
+    "brand": "Garden",
+    "department": "Grocery",
+    "price": 549,
+    "rating": 4.4,
+    "reviewCount": 640,
+    "description": "Blood oranges with deep red flesh.",
+    "query": "blood oranges",
+    "backup": "blood orange",
+    "must": [
+      "orange"
+    ],
+    "mustBackup": [
+      "orange"
+    ]
+  },
+  {
+    "id": "harbor-firm-tofu",
+    "name": "Harbor Firm Tofu, 14 oz",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 249,
+    "rating": 4.5,
+    "reviewCount": 1880,
+    "description": "A block of firm tofu.",
+    "query": "firm tofu block",
+    "backup": "tofu block",
+    "must": [
+      "tofu"
+    ],
+    "mustBackup": [
+      "tofu"
+    ]
+  },
+  {
+    "id": "harbor-extra-firm-tofu",
+    "name": "Harbor Extra Firm Tofu, 14 oz",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 279,
+    "rating": 4.6,
+    "reviewCount": 1420,
+    "description": "Extra firm tofu that holds its shape.",
+    "query": "extra firm tofu",
+    "backup": "packaged tofu",
+    "must": [
+      "tofu"
+    ],
+    "mustBackup": [
+      "tofu"
+    ]
+  },
+  {
+    "id": "island-silken-tofu",
+    "name": "Island Silken Tofu, 16 oz",
+    "brand": "Island",
+    "department": "Grocery",
+    "price": 229,
+    "rating": 4.4,
+    "reviewCount": 760,
+    "description": "Soft silken tofu for soups and smoothies.",
+    "query": "silken tofu",
+    "backup": "soft tofu",
+    "must": [
+      "tofu"
+    ],
+    "mustBackup": [
+      "tofu"
+    ]
+  },
+  {
+    "id": "harbor-smoked-tofu",
+    "name": "Harbor Smoked Tofu, 8 oz",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 349,
+    "rating": 4.3,
+    "reviewCount": 540,
+    "description": "Smoked tofu slices.",
+    "query": "smoked tofu",
+    "backup": "grilled tofu",
+    "must": [
+      "tofu"
+    ],
+    "mustBackup": [
+      "tofu"
+    ]
+  },
+  {
+    "id": "pantry-yellow-onions",
+    "name": "Field & Pantry Yellow Onions, 3 lb",
+    "brand": "Field & Pantry",
+    "department": "Grocery",
+    "price": 199,
+    "rating": 4.6,
+    "reviewCount": 5402,
+    "description": "A bag of yellow onions.",
+    "query": "yellow onions",
+    "backup": "yellow onion",
+    "must": [
+      "onion"
+    ],
+    "mustBackup": [
+      "onion"
+    ]
+  },
+  {
+    "id": "harbor-red-onions",
+    "name": "Harbor Red Onions, 2 lb",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 249,
+    "rating": 4.5,
+    "reviewCount": 2104,
+    "description": "A bag of red onions.",
+    "query": "red onion",
+    "backup": "red onions",
+    "must": [
+      "onion"
+    ],
+    "mustBackup": [
+      "onion"
+    ]
+  },
+  {
+    "id": "sunny-sweet-onions",
+    "name": "Sunny Sweet Onions, 2 lb",
+    "brand": "Sunny",
+    "department": "Grocery",
+    "price": 299,
+    "rating": 4.7,
+    "reviewCount": 980,
+    "description": "Mild sweet onions.",
+    "query": "sweet onion",
+    "backup": "white onion",
+    "must": [
+      "onion"
+    ],
+    "mustBackup": [
+      "onion"
+    ]
+  },
+  {
+    "id": "harbor-green-onions",
+    "name": "Harbor Green Onions, 1 Bunch",
+    "brand": "Harbor",
+    "department": "Grocery",
+    "price": 149,
+    "rating": 4.4,
+    "reviewCount": 3204,
+    "description": "A bunch of green onions.",
+    "query": "green onions",
+    "backup": "scallions",
+    "must": [
+      "onion"
+    ],
+    "mustBackup": [
+      "scallion"
+    ]
+  },
+  {
+    "id": "clearday-towels-6",
+    "name": "ClearDay Paper Towels, 6 Triple Rolls",
+    "brand": "ClearDay",
+    "department": "Household",
+    "price": 1487,
+    "rating": 4.7,
+    "reviewCount": 12656,
+    "description": "Six triple rolls of paper towels in the papertowel aisle.",
+    "query": "paper towel rolls",
+    "backup": "roll of paper towels",
+    "must": [
+      "paper",
+      "towel"
+    ],
+    "mustBackup": [
+      "towel"
+    ]
+  },
+  {
+    "id": "clearday-towels-8",
+    "name": "ClearDay Paper Towels, 8 Mega Rolls",
+    "brand": "ClearDay",
+    "department": "Household",
+    "price": 1897,
+    "rating": 4.6,
+    "reviewCount": 8040,
+    "description": "Eight mega rolls of paper towels in the papertowel aisle.",
+    "query": "package of paper towels",
+    "backup": "stack of paper towels",
+    "must": [
+      "paper",
+      "towel"
+    ],
+    "mustBackup": [
+      "towel"
+    ]
+  },
+  {
+    "id": "harbor-towels-2",
+    "name": "Harbor Paper Towels, 2 Rolls",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 597,
+    "rating": 4.4,
+    "reviewCount": 980,
+    "description": "Two rolls of everyday paper towels in the papertowel aisle.",
+    "query": "kitchen paper towel roll",
+    "backup": "paper towel holder",
+    "must": [
+      "paper",
+      "towel"
+    ],
+    "mustBackup": [
+      "towel"
+    ]
+  },
+  {
+    "id": "softfold-towels",
+    "name": "SoftFold Select Paper Towels, 6 Rolls",
+    "brand": "SoftFold",
+    "department": "Household",
+    "price": 999,
+    "rating": 4.5,
+    "reviewCount": 1430,
+    "description": "Select-a-size paper towels that tear into half sheets in the papertowel aisle.",
+    "query": "white paper towel",
+    "backup": "paper towels",
+    "must": [
+      "towel"
+    ],
+    "mustBackup": [
+      "towel"
+    ]
+  },
+  {
+    "id": "lumen-table-lamp",
+    "name": "Lumen Ceramic Table Lamp",
+    "brand": "Lumen",
+    "department": "Household",
+    "price": 2497,
+    "rating": 4.5,
+    "reviewCount": 864,
+    "description": "A ceramic table lamp with a fabric shade in the lamps aisle.",
+    "query": "table lamp shade",
+    "backup": "ceramic table lamp",
+    "must": [
+      "lamp"
+    ],
+    "mustBackup": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "lumen-desk-lamp",
+    "name": "Lumen Brass Desk Lamp",
+    "brand": "Lumen",
+    "department": "Household",
+    "price": 3497,
+    "rating": 4.6,
+    "reviewCount": 1420,
+    "description": "A metal desk lamp with an adjustable arm in the lamps aisle.",
+    "query": "desk lamp",
+    "backup": "office desk lamp",
+    "must": [
+      "lamp"
+    ],
+    "mustBackup": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "lumen-floor-lamp",
+    "name": "Lumen Arc Floor Lamp",
+    "brand": "Lumen",
+    "department": "Household",
+    "price": 7997,
+    "rating": 4.4,
+    "reviewCount": 620,
+    "description": "An arc floor lamp for a sofa or reading chair in the lamps aisle.",
+    "query": "floor lamp",
+    "backup": "standing floor lamp",
+    "must": [
+      "lamp"
+    ],
+    "mustBackup": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "daybreak-bedside-lamp",
+    "name": "Daybreak Nightstand Lamp",
+    "brand": "Daybreak",
+    "department": "Household",
+    "price": 1897,
+    "rating": 4.7,
+    "reviewCount": 980,
+    "description": "A small nightstand lamp in the lamps aisle.",
+    "query": "bedside lamp",
+    "backup": "nightstand lamp",
+    "must": [
+      "lamp"
+    ],
+    "mustBackup": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "harbor-stock-pot",
+    "name": "Harbor Stainless Stock Pot, 12 qt",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 2997,
+    "rating": 4.6,
+    "reviewCount": 2104,
+    "description": "A large stainless stock pot in the pots aisle.",
+    "query": "stainless stock pot",
+    "backup": "stockpot",
+    "must": [
+      "pot"
+    ],
+    "mustBackup": [
+      "pot"
+    ]
+  },
+  {
+    "id": "harbor-saucepan",
+    "name": "Harbor Saucepan, 3 qt",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 1897,
+    "rating": 4.5,
+    "reviewCount": 1540,
+    "description": "A three-quart saucepan with a lid, part of the pots set.",
+    "query": "saucepan with lid",
+    "backup": "saucepan",
+    "must": [
+      "pan"
+    ],
+    "mustBackup": [
+      "pan"
+    ]
+  },
+  {
+    "id": "oakline-dutch-oven",
+    "name": "Oakline Enameled Dutch Oven, 6 qt",
+    "brand": "Oakline",
+    "department": "Household",
+    "price": 5997,
+    "rating": 4.8,
+    "reviewCount": 3204,
+    "description": "An enameled dutch oven pot in the pots aisle.",
+    "query": "enameled dutch oven",
+    "backup": "dutch oven pot",
+    "must": [
+      "dutch"
+    ],
+    "mustBackup": [
+      "pot"
+    ]
+  },
+  {
+    "id": "harbor-pot-set",
+    "name": "Harbor Cookware Pot Set, 8 Piece",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 7997,
+    "rating": 4.4,
+    "reviewCount": 860,
+    "description": "An eight-piece set of cooking pots.",
+    "query": "set of cooking pots",
+    "backup": "stainless pots and pans",
+    "must": [
+      "pot"
+    ],
+    "mustBackup": [
+      "pan"
+    ]
+  },
+  {
+    "id": "harbor-frying-pan",
+    "name": "Harbor Frying Pan, 10 inch",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 2497,
+    "rating": 4.6,
+    "reviewCount": 2860,
+    "description": "A stainless frying pan in the pans aisle.",
+    "query": "frying pan",
+    "backup": "skillet pan",
+    "must": [
+      "pan"
+    ],
+    "mustBackup": [
+      "skillet"
+    ]
+  },
+  {
+    "id": "bright-nonstick-skillet",
+    "name": "BrightWash Nonstick Skillet, 12 inch",
+    "brand": "BrightWash",
+    "department": "Household",
+    "price": 1997,
+    "rating": 4.5,
+    "reviewCount": 4102,
+    "description": "A nonstick skillet pan for breakfast in the pans aisle.",
+    "query": "nonstick frying pan",
+    "backup": "nonstick skillet",
+    "must": [
+      "pan"
+    ],
+    "mustBackup": [
+      "skillet"
+    ]
+  },
+  {
+    "id": "oakline-cast-iron",
+    "name": "Oakline Cast Iron Skillet, 12 inch",
+    "brand": "Oakline",
+    "department": "Household",
+    "price": 3497,
+    "rating": 4.8,
+    "reviewCount": 6402,
+    "description": "A seasoned cast iron pan in the pans aisle.",
+    "query": "cast iron skillet",
+    "backup": "cast iron pan",
+    "must": [
+      "skillet"
+    ],
+    "mustBackup": [
+      "iron"
+    ]
+  },
+  {
+    "id": "harbor-saute-pan",
+    "name": "Harbor Saute Pan, 4 qt",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 2797,
+    "rating": 4.4,
+    "reviewCount": 720,
+    "description": "A deep saute pan with straight sides in the pans aisle.",
+    "query": "saute pan",
+    "backup": "saute skillet",
+    "must": [
+      "pan"
+    ],
+    "mustBackup": [
+      "pan"
+    ]
+  },
+  {
+    "id": "harbor-spatulas",
+    "name": "Harbor Silicone Spatula Set",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 1297,
+    "rating": 4.6,
+    "reviewCount": 1880,
+    "description": "Kitchen utensils: a set of silicone spatulas.",
+    "query": "silicone spatula",
+    "backup": "kitchen spatula",
+    "must": [
+      "spatula"
+    ],
+    "mustBackup": [
+      "spatula"
+    ]
+  },
+  {
+    "id": "oakline-wooden-spoons",
+    "name": "Oakline Wooden Spoon Set",
+    "brand": "Oakline",
+    "department": "Household",
+    "price": 1497,
+    "rating": 4.7,
+    "reviewCount": 960,
+    "description": "Kitchen utensils: a set of wooden spoons.",
+    "query": "wooden spoons",
+    "backup": "wooden spoon",
+    "must": [
+      "spoon"
+    ],
+    "mustBackup": [
+      "spoon"
+    ]
+  },
+  {
+    "id": "harbor-whisk",
+    "name": "Harbor Balloon Whisk",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 897,
+    "rating": 4.5,
+    "reviewCount": 640,
+    "description": "A balloon whisk for the utensil drawer in the utensils aisle.",
+    "query": "kitchen whisk",
+    "backup": "wire whisk",
+    "must": [
+      "whisk"
+    ],
+    "mustBackup": [
+      "whisk"
+    ]
+  },
+  {
+    "id": "harbor-tongs",
+    "name": "Harbor Locking Tongs",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 997,
+    "rating": 4.4,
+    "reviewCount": 1120,
+    "description": "Locking tongs, a kitchen utensil for the grill in the utensils aisle.",
+    "query": "kitchen tongs",
+    "backup": "cooking tongs",
+    "must": [
+      "tong"
+    ],
+    "mustBackup": [
+      "tong"
+    ]
+  },
+  {
+    "id": "oakline-queen-bed",
+    "name": "Oakline Queen Bed Frame",
+    "brand": "Oakline",
+    "department": "Household",
+    "price": 29900,
+    "rating": 4.6,
+    "reviewCount": 740,
+    "description": "A queen bed frame with a wooden headboard in the beds aisle.",
+    "query": "queen bed frame",
+    "backup": "wooden bed",
+    "must": [
+      "bed"
+    ],
+    "mustBackup": [
+      "bed"
+    ]
+  },
+  {
+    "id": "harbor-twin-bed",
+    "name": "Harbor Twin Bed Frame",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 17900,
+    "rating": 4.4,
+    "reviewCount": 420,
+    "description": "A twin bed frame for a smaller room in the beds aisle.",
+    "query": "twin bed",
+    "backup": "single bed",
+    "must": [
+      "bed"
+    ],
+    "mustBackup": [
+      "bed"
+    ]
+  },
+  {
+    "id": "lumen-platform-bed",
+    "name": "Lumen Queen Platform Bed",
+    "brand": "Lumen",
+    "department": "Household",
+    "price": 34900,
+    "rating": 4.5,
+    "reviewCount": 560,
+    "description": "A low platform bed in the beds aisle.",
+    "query": "platform bed",
+    "backup": "modern bed",
+    "must": [
+      "bed"
+    ],
+    "mustBackup": [
+      "bed"
+    ]
+  },
+  {
+    "id": "harbor-metal-bed",
+    "name": "Harbor Metal Bed Frame, Queen",
+    "brand": "Harbor",
+    "department": "Household",
+    "price": 22900,
+    "rating": 4.3,
+    "reviewCount": 880,
+    "description": "A metal bed frame in the beds aisle.",
+    "query": "metal bed frame",
+    "backup": "iron bed",
+    "must": [
+      "bed"
+    ],
+    "mustBackup": [
+      "bed"
+    ]
+  },
+  {
+    "id": "cozy-bed-pillows",
+    "name": "Cozyknit Bed Pillows, 2 Pack",
+    "brand": "Cozyknit",
+    "department": "Household",
+    "price": 1997,
+    "rating": 4.6,
+    "reviewCount": 5402,
+    "description": "Two standard bed pillows.",
+    "query": "bed pillows",
+    "backup": "white pillows",
+    "must": [
+      "pillow"
+    ],
+    "mustBackup": [
+      "pillow"
+    ]
+  },
+  {
+    "id": "cozy-down-pillow",
+    "name": "Cozyknit Down Alternative Pillow",
+    "brand": "Cozyknit",
+    "department": "Household",
+    "price": 2997,
+    "rating": 4.7,
+    "reviewCount": 2104,
+    "description": "One down-alternative pillow.",
+    "query": "down pillow",
+    "backup": "sleeping pillow",
+    "must": [
+      "pillow"
+    ],
+    "mustBackup": [
+      "pillow"
+    ]
+  },
+  {
+    "id": "hearth-throw-pillow",
+    "name": "Hearth Throw Pillow, 18 inch",
+    "brand": "Hearth",
+    "department": "Household",
+    "price": 1497,
+    "rating": 4.5,
+    "reviewCount": 1680,
+    "description": "A decorative throw pillow.",
+    "query": "throw pillow",
+    "backup": "decorative pillow",
+    "must": [
+      "pillow"
+    ],
+    "mustBackup": [
+      "pillow"
+    ]
+  },
+  {
+    "id": "cozy-body-pillow",
+    "name": "Cozyknit Body Pillow",
+    "brand": "Cozyknit",
+    "department": "Household",
+    "price": 2497,
+    "rating": 4.4,
+    "reviewCount": 980,
+    "description": "A long body pillow.",
+    "query": "body pillow",
+    "backup": "long pillow",
+    "must": [
+      "pillow"
+    ],
+    "mustBackup": [
+      "pillow"
+    ]
+  }
+]
