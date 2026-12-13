@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { featuredProducts } from "@/lib/catalog";
@@ -7,13 +8,15 @@ const promos = [
     href: "/search?department=Grocery",
     eyebrow: "Grocery",
     title: "Stock the fridge",
-    className: "bg-[#004f9a]",
+    image: "/promos/grocery.jpg",
+    flip: false,
   },
   {
     href: "/search?department=Household",
     eyebrow: "Household",
     title: "Paper, soap, and more",
-    className: "bg-[#0f766e]",
+    image: "/promos/household.png",
+    flip: true,
   },
 ];
 
@@ -28,12 +31,23 @@ export default function Home() {
             <Link
               key={promo.href}
               href={promo.href}
-              className={`${promo.className} flex min-h-44 flex-col justify-end rounded-lg p-5 text-white`}
+              className="relative flex min-h-44 flex-col justify-end overflow-hidden rounded-lg p-5 text-white"
             >
-              <p className="text-sm font-semibold">{promo.eyebrow}</p>
-              <p className="mt-1 text-2xl font-bold">{promo.title}</p>
-              <span className="mt-4 inline-flex h-9 w-fit items-center rounded-full bg-white px-4 text-sm font-bold text-ink">
-                Shop now
+              <Image
+                src={promo.image}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 640px"
+                className="object-cover"
+                style={promo.flip ? { transform: "scaleX(-1)" } : undefined}
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+              <span className="relative">
+                <p className="text-sm font-semibold">{promo.eyebrow}</p>
+                <p className="mt-1 text-2xl font-bold">{promo.title}</p>
+                <span className="mt-4 inline-flex h-9 w-fit items-center rounded-full bg-white px-4 text-sm font-bold text-ink">
+                  Shop now
+                </span>
               </span>
             </Link>
           ))}

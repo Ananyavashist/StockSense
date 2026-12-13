@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CartProvider>
           <AuthProvider>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex flex-1 flex-col">{children}</main>
             <footer className="border-t border-line py-8 text-center text-sm text-muted">
               Demo storefront. Checkout pays through ParaBank.
             </footer>
