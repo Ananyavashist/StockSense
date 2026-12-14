@@ -25,8 +25,8 @@ export function Header() {
             <SparkMark className="h-10 w-10" />
             <span className="pr-2 text-xl font-bold tracking-tight">Daily Basket</span>
           </Link>
-          <p className="hidden rounded-[10px] bg-navy px-[20px] py-[14px] text-sm leading-tight lg:block">
-            <span className="block font-semibold">Address</span>
+          <p className="hidden items-center gap-2 whitespace-nowrap rounded-[10px] bg-navy px-[20px] py-[14px] text-sm leading-tight lg:flex">
+            <span className="font-semibold">Address</span>
             Sacramento, 95814 · Harbor Store
           </p>
           <form action="/search" className="order-last flex min-w-0 w-full flex-1 md:order-none md:w-auto" role="search">

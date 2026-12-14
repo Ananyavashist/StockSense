@@ -6,7 +6,7 @@ import { getProduct } from "@/lib/catalog";
 import { deliveryIsComplete, orderTotalCents, shippingCents, taxCents } from "@/lib/checkout";
 import { formatMoney } from "@/lib/money";
 import type { BankLogin, BillPayReceipt } from "@/lib/parabank";
-import { STORE_PAYEE_NAME } from "@/lib/parabank";
+import { BANK_PASSWORD, BANK_USERNAME, STORE_PAYEE_NAME } from "@/lib/parabank";
 import { placeOrder } from "@/lib/placed-orders";
 import { useCart } from "@/components/CartProvider";
 import { ProductArt } from "@/components/ProductArt";
@@ -182,8 +182,8 @@ function PaymentStep({
   onBack: () => void;
   onPaid: (receipt: BillPayReceipt) => void;
 }) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [username, setUsername] = useState(BANK_USERNAME);
+  const [password, setPassword] = useState(BANK_PASSWORD);
   const [session, setSession] = useState<BankLogin | null>(null);
   const [accountId, setAccountId] = useState<number | null>(null);
   const [error, setError] = useState("");
