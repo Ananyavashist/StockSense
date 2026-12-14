@@ -41,7 +41,7 @@ function CheckoutBody({
 
   if (receipt) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16">
+      <div className="mx-auto max-w-3xl px-5 py-16">
         <h1 className="text-2xl font-bold">Payment sent</h1>
         <p className="mt-2 text-sm leading-6 text-muted">
           ParaBank paid {STORE_PAYEE_NAME} from account #{receipt.accountId}. This order is not charged again.
@@ -65,7 +65,7 @@ function CheckoutBody({
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center">
         <h1 className="text-2xl font-bold">Your cart is empty</h1>
         <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-full bg-walmart px-6 font-bold text-white">
           Continue shopping
@@ -93,7 +93,7 @@ function CheckoutBody({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
+    <div className="mx-auto max-w-3xl px-5 py-8">
       <h1 className="text-2xl font-bold">Checkout</h1>
       <ol className="mt-4 flex gap-4 text-sm font-semibold">
         <StepLabel active={step === "delivery"} done={step !== "delivery"} label="1. Delivery" />
@@ -292,7 +292,7 @@ function PaymentStep({
                   </span>
                   <span className="text-right">
                     <span className="block font-semibold">{formatMoney(Math.round(account.balance * 100))}</span>
-                    {enough ? null : <span className="text-xs">Below this order</span>}
+                    {enough ? null : <span className="text-sm">Below this order</span>}
                   </span>
                 </label>
               );

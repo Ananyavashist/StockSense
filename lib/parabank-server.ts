@@ -2,7 +2,7 @@ import type { BankAccount, BankLogin, BillPayReceipt } from "./parabank";
 import { STORE_PAYEE_NAME } from "./parabank";
 
 const ORIGIN = "https://parabank.parasoft.com";
-const USER_AGENT = "WalmartCloneDemo/1.0 (student hackathon storefront)";
+const USER_AGENT = "DailyBasketDemo/1.0 (student hackathon storefront)";
 
 const DEMO_USERNAME = "ajoss";
 const DEMO_PASSWORD = "ajoss@hackathon";

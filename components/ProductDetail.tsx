@@ -14,8 +14,8 @@ export function ProductDetail({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
 
   return (
-    <div className="mx-auto grid max-w-[1280px] items-start gap-8 px-4 py-8 md:grid-cols-2">
-      <ProductArt product={product} className="mx-auto w-full max-w-sm rounded-lg md:max-w-md" />
+    <div className="grid w-full items-start gap-8 px-5 py-8 md:grid-cols-2">
+      <ProductArt product={product} className="w-full rounded-lg" />
       <div>
         <p className="text-sm text-muted">{product.brand}</p>
         <h1 className="mt-1 text-2xl font-bold text-ink">{product.name}</h1>
@@ -23,7 +23,6 @@ export function ProductDetail({ product }: { product: Product }) {
           <Stars rating={product.rating} count={product.reviewCount} />
         </div>
         <Price cents={product.price} className="mt-4 block text-4xl" />
-        <p className="mt-3 text-sm font-medium text-walmart">Shipping, arrives tomorrow</p>
         <p className="mt-4 max-w-xl text-sm leading-6 text-ink">{product.description}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <QuantityControl value={quantity} onChange={setQuantity} label={product.name} />

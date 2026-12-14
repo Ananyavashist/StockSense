@@ -28,7 +28,7 @@ export function RequireSignIn({
   const ready = useClientReady();
   const { username } = useAuth();
   if (!ready) {
-    return <p className="px-4 py-16 text-center text-sm text-muted">Loading…</p>;
+    return <p className="px-5 py-16 text-center text-sm text-muted">Loading…</p>;
   }
   if (when && !username) return <SignInForm intent={intent} />;
   return children;
@@ -47,12 +47,12 @@ export function SignInForm({ intent }: { intent?: "cart" | "checkout" }) {
         : "Use your account to see past orders.";
 
   const frame = intent
-    ? "mx-auto max-w-md px-4 py-12"
-    : "m-auto w-full max-w-md px-4 py-12";
+    ? "mx-auto max-w-md px-5 py-12"
+    : "m-auto w-full max-w-md px-5 py-12";
 
   if (username) {
     return (
-      <div className={intent ? "mx-auto max-w-md px-4 py-16" : "m-auto w-full max-w-md px-4 py-12"}>
+      <div className={intent ? "mx-auto max-w-md px-5 py-16" : "m-auto w-full max-w-md px-5 py-12"}>
         <h1 className="text-2xl font-bold">You&apos;re signed in</h1>
         <p className="mt-2 text-sm text-muted">Hi, {username}. Your past orders are ready.</p>
         <Link

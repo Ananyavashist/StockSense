@@ -1,4 +1,4 @@
-export const DEPARTMENTS = ["Grocery", "Household"] as const;
+export const DEPARTMENTS = ["Grocery", "Household", "Books", "Tech", "Clothing", "Mobile", "Healthcare"] as const;
 
 export type Department = (typeof DEPARTMENTS)[number];
 

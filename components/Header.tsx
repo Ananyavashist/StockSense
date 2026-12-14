@@ -20,13 +20,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40">
       <div className="relative z-10 bg-walmart text-white">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-5 px-6 py-4">
-          <Link href="/" aria-label="Walmart clone home" className="flex shrink-0 items-center gap-3 px-3 py-2">
+        <div className="flex w-full flex-wrap items-center gap-5 px-5 py-4">
+          <Link href="/" aria-label="Daily Basket home" className="flex shrink-0 items-center gap-3 px-3 py-2">
             <SparkMark className="h-10 w-10" />
-            <span className="pr-2 text-xl font-bold tracking-tight">Walmart clone</span>
+            <span className="pr-2 text-xl font-bold tracking-tight">Daily Basket</span>
           </Link>
-          <p className="hidden rounded-full bg-navy px-[20px] py-[14px] text-xs leading-tight lg:block">
-            <span className="block font-semibold">How do you want your items?</span>
+          <p className="hidden rounded-[10px] bg-navy px-[20px] py-[14px] text-sm leading-tight lg:block">
+            <span className="block font-semibold">Address</span>
             Sacramento, 95814 · Harbor Store
           </p>
           <form action="/search" className="order-last flex min-w-0 w-full flex-1 md:order-none md:w-auto" role="search">
@@ -37,9 +37,9 @@ export function Header() {
               id="site-search"
               name="q"
               placeholder="Search everything"
-              className="h-11 w-full rounded-l-full bg-white px-4 text-sm text-ink outline-none"
+              className="h-11 w-full rounded-l-[10px] bg-white px-4 text-sm text-ink outline-none"
             />
-            <button type="submit" aria-label="Search" className="h-11 rounded-r-full bg-white pr-1.5">
+            <button type="submit" aria-label="Search" className="h-11 rounded-r-[10px] bg-white pr-1.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-walmart">
                 <SearchIcon />
               </span>
@@ -68,7 +68,7 @@ export function Header() {
               <span className="relative">
                 <CartIcon />
                 {count > 0 ? (
-                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-spark px-1 text-[11px] font-bold text-navy">
+                  <span className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-spark px-1 text-sm font-bold text-navy">
                     {count}
                   </span>
                 ) : null}
@@ -80,12 +80,12 @@ export function Header() {
       </div>
       {showDepartments ? (
         <nav aria-label="Departments" className="border-b border-line bg-white">
-          <ul className="mx-auto flex max-w-[1280px] gap-1 overflow-x-auto px-4 py-2">
+          <ul className="flex w-full gap-1 overflow-x-auto px-5 py-2 lg:justify-between">
             {DEPARTMENTS.map((department) => (
               <li key={department}>
                 <Link
                   href={`/search?department=${department}`}
-                  className="block whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold hover:bg-[#f2f8fd]"
+                  className="block whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold hover:bg-[#eef2ff]"
                 >
                   {department}
                 </Link>
@@ -143,7 +143,7 @@ function AccountMenu({ username }: { username: string }) {
           <Link
             href="/account/orders"
             role="menuitem"
-            className="block px-4 py-2 hover:bg-[#f2f8fd]"
+            className="block px-4 py-2 hover:bg-[#eef2ff]"
             onClick={() => setOpen(false)}
           >
             Purchase history
@@ -151,7 +151,7 @@ function AccountMenu({ username }: { username: string }) {
           <button
             type="button"
             role="menuitem"
-            className="block w-full px-4 py-2 text-left font-semibold hover:bg-[#f2f8fd]"
+            className="block w-full px-4 py-2 text-left font-semibold hover:bg-[#eef2ff]"
             onClick={() => {
               setOpen(false);
               logout();

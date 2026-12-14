@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export default function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<p className="px-4 py-10 text-sm text-muted">Loading product…</p>}>
+    <Suspense fallback={<p className="px-5 py-10 text-sm text-muted">Loading product…</p>}>
       <ProductContent params={params} />
     </Suspense>
   );
