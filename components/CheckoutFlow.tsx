@@ -8,6 +8,7 @@ import { formatMoney } from "@/lib/money";
 import type { BankLogin, BillPayReceipt } from "@/lib/parabank";
 import { BANK_PASSWORD, BANK_USERNAME, STORE_PAYEE_NAME } from "@/lib/parabank";
 import { placeOrder } from "@/lib/placed-orders";
+import { useAuth } from "@/components/AuthProvider";
 import { useCart } from "@/components/CartProvider";
 import { ProductArt } from "@/components/ProductArt";
 import { RequireSignIn } from "@/components/SignInForm";
@@ -35,6 +36,7 @@ function CheckoutBody({
   receipt: (BillPayReceipt & { orderNumber: string }) | null;
   setReceipt: (receipt: BillPayReceipt & { orderNumber: string }) => void;
 }) {
+  const { username } = useAuth();
   const { items, subtotal, delivery, updateDelivery, clearCart } = useCart();
   const [step, setStep] = useState<Step>("delivery");
   const [error, setError] = useState("");
@@ -162,10 +164,18 @@ function CheckoutBody({
         <PaymentStep
           total={total}
           onBack={() => setStep("review")}
-          onPaid={(next) => {
-            const placed = placeOrder(lines.map(({ product, quantity }) => ({ productId: product.id, quantity })));
-            setReceipt({ ...next, orderNumber: placed.number });
-            clearCart();
+          onPaid={async (next) => {
+            if (!username) return;
+            try {
+              const placed = await placeOrder(
+                username,
+                lines.map(({ product, quantity }) => ({ productId: product.id, quantity })),
+              );
+              setReceipt({ ...next, orderNumber: placed.number });
+              clearCart();
+            } catch {
+              setError("ParaBank accepted the payment, but the order was not saved.");
+            }
           }}
         />
       ) : null}
