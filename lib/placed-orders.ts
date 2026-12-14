@@ -6,6 +6,8 @@ const EMPTY_ORDERS = "[]";
 const MAX_QUANTITY = 10;
 
 const listeners = new Set<() => void>();
+let snapshot = EMPTY_ORDERS;
+let fromDatabase = false;
 
 export function subscribePlacedOrders(listener: () => void) {
   listeners.add(listener);
@@ -17,7 +19,26 @@ function emit() {
 }
 
 export function getPlacedOrdersSnapshot() {
-  return localStorage.getItem(ORDERS_KEY) ?? EMPTY_ORDERS;
+  return snapshot;
+}
+
+export function ordersFromDatabase() {
+  return fromDatabase;
+}
+
+export async function loadOrders(username: string) {
+  try {
+    const response = await fetch(`/api/orders?username=${encodeURIComponent(username)}`);
+    if (!response.ok) return false;
+    const body: unknown = await response.json();
+    const orders = body && typeof body === "object" && "orders" in body ? body.orders : [];
+    snapshot = JSON.stringify(orders);
+    fromDatabase = true;
+    emit();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function parsePlacedOrders(raw: string): PastOrder[] {
@@ -53,8 +74,32 @@ export function parsePlacedOrders(raw: string): PastOrder[] {
   }
 }
 
-export function placeOrder(items: { productId: string; quantity: number }[]): PastOrder {
-  const existing = parsePlacedOrders(getPlacedOrdersSnapshot());
+export async function placeOrder(username: string, items: { productId: string; quantity: number }[]): Promise<PastOrder> {
+  const response = await fetch("/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, items }),
+  });
+  if (response.ok) {
+    const body: unknown = await response.json();
+    const order = body && typeof body === "object" && "order" in body ? body.order : null;
+    const saved = parsePlacedOrders(JSON.stringify(order ? [order] : []));
+    if (saved[0]) {
+      const current = parsePlacedOrders(snapshot).filter((item) => item.id !== saved[0].id);
+      snapshot = JSON.stringify([saved[0], ...current]);
+      fromDatabase = true;
+      emit();
+      return saved[0];
+    }
+  }
+  if (response.status !== 503) {
+    throw new Error("Could not save the order.");
+  }
+  return placeOrderLocally(items);
+}
+
+function placeOrderLocally(items: { productId: string; quantity: number }[]) {
+  const existing = parsePlacedOrders(localStorage.getItem(ORDERS_KEY) ?? EMPTY_ORDERS);
   const identity = createOrderIdentity(orderLookupKeys([...pastOrders, ...existing]));
   const order: PastOrder = {
     id: identity.id,
@@ -65,6 +110,7 @@ export function placeOrder(items: { productId: string; quantity: number }[]): Pa
   };
   const saved = parsePlacedOrders(JSON.stringify([order, ...existing]));
   localStorage.setItem(ORDERS_KEY, JSON.stringify(saved.length > 0 ? saved : [order]));
+  snapshot = JSON.stringify(saved);
   emit();
   return saved[0] ?? order;
 }
