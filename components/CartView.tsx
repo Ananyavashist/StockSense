@@ -20,7 +20,7 @@ export function CartView() {
   return (
     <RequireSignIn intent="cart" when={lines.length > 0}>
       {lines.length === 0 ? (
-        <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+        <div className="mx-auto max-w-3xl px-5 py-16 text-center">
           <h1 className="text-2xl font-bold">Your cart is empty</h1>
           <Link href="/" className="mt-6 inline-flex h-12 items-center rounded-full bg-walmart px-6 font-bold text-white">
             Continue shopping
@@ -45,7 +45,7 @@ function CartContents({
   removeItem: (productId: string) => void;
 }) {
   return (
-    <div className="mx-auto grid max-w-[1280px] gap-8 px-4 py-8 lg:grid-cols-[1fr_320px]">
+    <div className="grid w-full gap-8 px-5 py-8 lg:grid-cols-[1fr_320px]">
       <div>
         <h1 className="text-2xl font-bold">Cart ({lines.reduce((sum, line) => sum + line.quantity, 0)})</h1>
         <ul className="mt-6 divide-y divide-line">

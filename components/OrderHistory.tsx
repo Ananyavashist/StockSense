@@ -20,7 +20,7 @@ export function OrderHistory() {
 
   if (!username) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center">
         <h1 className="text-2xl font-bold">Sign in to see your orders</h1>
         <p className="mt-2 text-sm text-muted">Order history is saved to your account.</p>
         <Link
@@ -34,7 +34,7 @@ export function OrderHistory() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
+    <div className="mx-auto max-w-3xl px-5 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Purchase history</h1>
@@ -74,7 +74,7 @@ export function OrderHistory() {
                       <Link href={`/product/${product.id}`} className="text-sm font-semibold hover:underline">
                         {product.name}
                       </Link>
-                      <p className="text-xs text-muted">Qty {quantity}</p>
+                      <p className="text-sm text-muted">Qty {quantity}</p>
                     </div>
                     <Price cents={product.price * quantity} />
                   </li>
@@ -88,7 +88,7 @@ export function OrderHistory() {
               </dl>
               <button
                 type="button"
-                className="mt-4 inline-flex h-10 items-center rounded-full border border-walmart px-4 text-sm font-bold text-walmart hover:bg-[#f2f8fd]"
+                className="mt-4 inline-flex h-10 items-center rounded-full border border-walmart px-4 text-sm font-bold text-walmart hover:bg-[#eef2ff]"
                 onClick={() => {
                   for (const line of lines) addItem(line.product.id, line.quantity);
                   router.push("/cart");

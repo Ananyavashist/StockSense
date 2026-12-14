@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { AuthProvider } from "@/components/AuthProvider";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
+import { StoreFooter } from "@/components/StoreFooter";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,8 +13,8 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Walmart | Save Money. Live better.",
-    template: "%s | Walmart",
+    default: "Daily Basket",
+    template: "%s | Daily Basket",
   },
   description: "Search, add to cart, and check out. Payment is held for ParaBank.",
 };
@@ -26,9 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AuthProvider>
             <Header />
             <main className="flex flex-1 flex-col">{children}</main>
-            <footer className="border-t border-line py-8 text-center text-sm text-muted">
-              Demo storefront. Checkout pays through ParaBank.
-            </footer>
+            <StoreFooter />
           </AuthProvider>
         </CartProvider>
       </body>

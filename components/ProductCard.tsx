@@ -11,14 +11,16 @@ export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
 
   return (
-    <article className="flex h-full flex-col">
+    <article className="flex h-fit flex-col">
       <Link href={`/product/${product.id}`} className="group">
         <ProductArt product={product} className="rounded-md" />
         <Price cents={product.price} className="mt-3 block text-lg" />
-        <h3 className="mt-1 line-clamp-2 min-h-10 text-sm text-ink group-hover:underline">{product.name}</h3>
+        <h3 className="mt-1 text-sm text-ink group-hover:underline">{product.name}</h3>
       </Link>
-      <Stars rating={product.rating} count={product.reviewCount} />
-      <p className="mt-1 text-xs font-medium text-walmart">Shipping, arrives tomorrow</p>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <p className="text-sm text-muted">{product.department}</p>
+        <Stars rating={product.rating} count={product.reviewCount} />
+      </div>
       <button
         type="button"
         className="mt-3 inline-flex w-fit items-center rounded-full bg-walmart px-4 py-1.5 text-sm font-bold text-white hover:bg-walmart-dark"

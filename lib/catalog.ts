@@ -18,12 +18,47 @@ const records = (rawProducts as Array<Omit<CatalogRecord, "department"> & { depa
   (item): item is CatalogRecord => (DEPARTMENTS as readonly string[]).includes(item.department),
 );
 
-const refreshedImages = new Set([
+const v2Images = new Set([
   "pantry-whole-milk",
   "harbor-white-bread",
   "russet-potato-bag",
   "lumen-table-lamp",
 ]);
+
+const v3Images = new Set([
+  "baby-potato-bag",
+  "cocoa-chocolate-milk",
+  "garden-beefsteak-tomatoes",
+  "garden-blood-oranges",
+  "gold-organic-eggs",
+  "harbor-cara-cara",
+  "harbor-extra-firm-tofu",
+  "harbor-firm-tofu",
+  "harbor-roma-tomatoes",
+  "harbor-smoked-tofu",
+  "island-silken-tofu",
+  "meadow-eggs-18",
+  "meadow-two-percent",
+  "millhouse-wheat-bread",
+  "pantry-large-eggs",
+  "pantry-yellow-onions",
+  "pasture-brown-eggs",
+  "red-potato-bag",
+  "river-baguette",
+  "stone-sourdough",
+  "sunny-cherry-tomatoes",
+  "sunny-mandarins",
+  "sunny-navel-oranges",
+  "sunny-oat-milk",
+  "sunny-vine-tomatoes",
+  "yukon-gold-potatoes",
+]);
+
+function productImage(item: CatalogRecord) {
+  if (v2Images.has(item.id)) return `/products/${item.id}-v2.jpg`;
+  if (v3Images.has(item.id)) return `/products/${item.id}-v3.jpg`;
+  return `/products/${item.id}.jpg`;
+}
 
 export const products: Product[] = records.map((item) => ({
   id: item.id,
@@ -34,7 +69,7 @@ export const products: Product[] = records.map((item) => ({
   rating: item.rating,
   reviewCount: item.reviewCount,
   description: item.description,
-  image: `/products/${item.id}${refreshedImages.has(item.id) ? "-v2" : ""}.jpg`,
+  image: productImage(item),
 }));
 
 const byId = new Map(products.map((product) => [product.id, product]));
@@ -63,4 +98,16 @@ export function featuredProducts() {
     const product = byId.get(id);
     return product ? [product] : [];
   });
+}
+
+export function departmentSummaries() {
+  return DEPARTMENTS.map((name) => {
+    const items = products.filter((product) => product.department === name);
+    const from = items.reduce((lowest, product) => Math.min(lowest, product.price), items[0]?.price ?? 0);
+    return { name, count: items.length, from };
+  });
+}
+
+export function popularProducts(limit = 12) {
+  return [...products].sort((left, right) => right.reviewCount - left.reviewCount).slice(0, limit);
 }

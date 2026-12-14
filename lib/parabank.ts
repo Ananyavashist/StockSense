@@ -15,4 +15,6 @@ export type BillPayReceipt = {
   accountId: number;
 };
 
-export const STORE_PAYEE_NAME = "Walmart clone";
+export const STORE_PAYEE_NAME = "Daily Basket";
+export const BANK_USERNAME = "john";
+export const BANK_PASSWORD = "demo";
